@@ -325,9 +325,4 @@ WHERE r.genero = 'Feminino'
 ORDER BY r.preco ASC;  
 
 
--- pergunta 2
-SELECT
-   l.nome AS nome_loja,
-   l.endereco AS endereco_loja
-FROM loja l
-ORDER BY l.nome ASC LIMIT 3 ;
+
