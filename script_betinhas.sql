@@ -331,3 +331,12 @@ SELECT
    l.endereco AS endereco_loja
 FROM loja l
 ORDER BY l.nome ASC LIMIT 3 ;
+
+
+SELECT
+   r.nome AS nome_roupa,
+   r.preco AS preco_roupa,
+   r.fk_estilo AS fk_estilo_roupa
+FROM roupa r
+WHERE r.preco >= 200,00
+ORDER BY r.preco DESC;  
