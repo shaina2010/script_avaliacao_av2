@@ -312,3 +312,22 @@ SELECT * FROM item_pedido;
 
 -- 10. Testar tabela pagamento
 SELECT * FROM pagamento;
+
+
+-- pergunta 1
+
+SELECT
+   r.nome AS nome_roupa,
+   r.tamanho AS tamanho_roupa,
+   r.preco AS preco_roupa
+FROM roupa r
+WHERE r.genero = 'Feminino'
+ORDER BY r.preco ASC;  
+
+
+-- pergunta 2
+SELECT
+   l.nome AS nome_loja,
+   l.endereco AS endereco_loja
+FROM loja l
+ORDER BY l.nome ASC LIMIT 3 ;
