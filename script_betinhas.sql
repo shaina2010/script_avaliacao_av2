@@ -333,10 +333,15 @@ FROM loja l
 ORDER BY l.nome ASC LIMIT 3 ;
 
 
-SELECT
-   r.nome AS nome_roupa,
+SELECT 
+    r.nome AS nome_roupa, 
    r.preco AS preco_roupa,
-   r.fk_estilo AS fk_estilo_roupa
-FROM roupa r
-WHERE r.preco >= 200,00
-ORDER BY r.preco DESC;  
+    e.nome AS nome_estilo
+FROM 
+    roupa r
+INNER JOIN estilo e 
+ON r.fk_estilo = e.id_estilo
+WHERE 
+    r.preco > 200.00
+ORDER BY 
+    r.preco DESC;
