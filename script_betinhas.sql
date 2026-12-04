@@ -330,18 +330,38 @@ SELECT
    l.nome AS nome_loja,
    l.endereco AS endereco_loja
 FROM loja l
-ORDER BY l.nome ASC LIMIT 3 ;
+ORDER BY l.nome ASC LIMIT 3;
 
+-- pergunta 3 do sript 1
+SELECT 
+  r.nome AS nome_roupa, 
+  r.preco AS preco_roupa,
+  e.nome AS nome_estilo
+FROM 
+  roupa r
+INNER JOIN estilo e 
+ON 
+  r.fk_estilo = e.id_estilo
+WHERE 
+  r.preco > 200.00
+ORDER BY 
+  r.preco DESC;
+
+-- pergunta 4 do sript 1 
+Liste o nome do cliente, o e-mail e o nome da sua loja de preferência, filtrando
+apenas os clientes que têm preferência pelo estilo &#39;Minimalista&#39; ou &#39;Casual Urbano&#39;, ordenados
+pelo nome do cliente em ordem alfabética.
 
 SELECT 
-    r.nome AS nome_roupa, 
-   r.preco AS preco_roupa,
-    e.nome AS nome_estilo
+  c.nome AS nome_cliente, 
+  e.email AS email_cliente,
+  c.fk_loja AS fk_loja_cliente
 FROM 
-    roupa r
+  roupa r
 INNER JOIN estilo e 
-ON r.fk_estilo = e.id_estilo
+ON 
+  r.fk_estilo = e.id_estilo
 WHERE 
-    r.preco > 200.00
+  r.preco > 200.00
 ORDER BY 
-    r.preco DESC;
+  r.preco DESC;
